@@ -1,0 +1,68 @@
+from turtle import *
+import time
+import math
+
+
+height = 300 #int(input("Введите высоту флага:"))
+t = Turtle()
+screen = Screen()
+screen.setup(height * 2 + 40, height + 40)
+
+stars_position = []
+
+t.penup()              
+t.goto(-(height * 2)/2, (height)/2)      
+t.pendown()
+t.fillcolor("green")
+t.begin_fill()
+t.color('green')
+for _ in range(2):
+    t.forward(2 * height)
+    t.right(90)
+    t.forward(height)
+    t.right(90)
+t.end_fill()
+
+
+
+def star(h=height/20):
+    t.pendown()
+    t.fillcolor("yellow")
+    t.begin_fill()
+    #t.color('yellow')
+    for step in range(5):
+        t.forward(h)     # Луч звезды
+        t.right(144)       # Поворот на внешний угол
+        t.forward(h)     # Впадина звезды
+        t.left(72) 
+    t.end_fill()
+    t.penup()
+
+
+
+t.speed(0)
+for i in range(9):
+    t.penup()
+    t.goto(0,-(height)/2 + height/10)
+    t.setheading(162 - i * 18)
+    t.forward(8 * height / 10)
+
+    stars_position.append(t.position())
+
+stars_position.append((stars_position[5][0], 3 * height /10 - 20))
+stars_position.append((stars_position[3][0], 3 * height /10 - 20))
+stars_position.append((stars_position[4][0], 3 * height /10 - 20))
+t.speed(0)
+for star_position in stars_position:
+    t.setheading(0)  
+    t.goto(star_position[0]+height/70 ,star_position[1]+3)
+
+    #t.pendown()
+    star()
+    t.penup()
+
+
+    
+
+time.sleep(5)
+#print(stars_position)
