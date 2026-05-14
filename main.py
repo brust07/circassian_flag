@@ -24,9 +24,6 @@ for _ in range(2):
     t.forward(height)
     t.right(90)
 
-
-
-
 def star(r=r_small):
     a = r * 10 / (50 + 10 * 5**0.5)**0.5
     b = a / ((1 + 5 ** 0.5)/2)
@@ -43,10 +40,8 @@ def star(r=r_small):
     t.end_fill()
     t.penup()
 
-
 def arrow(arrow_position):
     t.penup()
-
 
     alpha = 20
     deg, x, y = arrow_position
@@ -62,8 +57,6 @@ def arrow(arrow_position):
     t.forward(r_small)
     x_y_center = t.position()
 
-
-
     xA, yA = arrow_position[1:]
     xB = -r_small * math.sin(math.radians(alpha))#+ arrow_position[1]
     yB = -r_small * math.cos(math.radians(alpha)) #+ arrow_position[2]/2
@@ -73,27 +66,16 @@ def arrow(arrow_position):
     xB, yB = rotate(xB, yB, deg)
     xC, yC = rotate(xC, yC, deg)
 
-
     t.speed(0)
     t.penup()
-   # time.sleep(3)
     t.goto(xA, yA)
     t.pendown()
     t.begin_fill()
-   # time.sleep(3)
     t.goto(xB+ x_y_center[0], yB + x_y_center[1])
-    #time.sleep(3)
     t.goto(xC+ x_y_center[0], yC + x_y_center[1])
-   # time.sleep(3)
     t.goto(xA, yA)
     t.end_fill()
-#    print(xA,yA,xB,yB,xC,yC)
     return x_y_center
-
-
-
-
-
 
 #stars pos
 t.speed(0)
@@ -109,17 +91,15 @@ stars_position.append((stars_position[5][0], height/2 - (3 * height /10)))
 stars_position.append((stars_position[3][0], height/2 - (3 * height /10))) #300/2 - 300*3/10
 stars_position.append((stars_position[4][0], height/2 - (3 * height /10)))
 
-
 t.speed(0)
 t.goto(0,-(height)/2 + r_small)
-#t.dot(5,'red')
 arrows_position = []
 t.penup()
 for i in 140, 180, 220, 40, 0, -40:
     t.setheading(0)  
     t.goto(0,-(height)/2 + r_small)
     #t.pendown()
-    t.circle(r_small)
+    #t.circle(r_small)
     t.setheading(270)
     #t.forward(-(height)/2 + 11* height / 80)
     t.setheading(0)
@@ -129,8 +109,7 @@ for i in 140, 180, 220, 40, 0, -40:
 
     t.goto(arrows_position[-1][1:])
     t.setheading(i)
-    t.circle(r_small) 
-
+    #t.circle(r_small) 
 
 #arrow draw
 for i in 0,1,2:
@@ -148,8 +127,6 @@ for i in 0,1,2:
     #print(arrows_position[i][0],arrows_position[i-1][0])
     t.pensize(3 * height/100)
 
-
-
     t.goto(arrows_position[5-i][1:])    
     t.setheading(arrows_position[5-i][0]-270)
     t.forward(r_small*2)
@@ -157,15 +134,7 @@ for i in 0,1,2:
     t.dot(4*height/100, 'green')
     t.pensize(1)
 
-'''140 -40
-180 0
-220 40
-0 5-1
-1 4-2
-2 3-3'''
-
 t.penup()
-
 
 #stars draw
 t.speed(0)
@@ -177,31 +146,16 @@ for star_position in random.sample(stars_position, len(stars_position)):
     #t.circle(height/20)
     #t.penup()
 
-
     #t.goto(star_position[0]+height/70 ,star_position[1]+height/100)
     t.setheading(252)
-    
 
     #t.pendown()
     star()
     
     #t.penup()
-'''
-t.goto(0,-(height)/2 + height/10)
-t.setheading(0)
-t.circle(11* height / 40 - r_small) #small circle
-'''
-
-
-
-
 
 t.penup()
 
-
 t.goto(-height/2,-height/2)
-#t.dot(5, 'red')
-#стрелы
 
 screen.exitonclick()
-#print(arrows_position)
