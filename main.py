@@ -11,6 +11,7 @@ t.hideturtle()
 screen = Screen()
 screen.setup(height * 2, height + 40)
 screen.bgcolor('green')
+screen.title('Адыгэ нып')
 
 stars_position = []
 
@@ -99,7 +100,7 @@ for i in 140, 180, 220, 40, 0, -40:
     t.setheading(0)  
     t.goto(0,-(height)/2 + r_small)
     #t.pendown()
-    #t.circle(r_small)
+#    t.circle(r_small)
     t.setheading(270)
     #t.forward(-(height)/2 + 11* height / 80)
     t.setheading(0)
@@ -109,7 +110,7 @@ for i in 140, 180, 220, 40, 0, -40:
 
     t.goto(arrows_position[-1][1:])
     t.setheading(i)
-    #t.circle(r_small) 
+#    t.circle(r_small) 
 
 #arrow draw
 for i in 0,1,2:
